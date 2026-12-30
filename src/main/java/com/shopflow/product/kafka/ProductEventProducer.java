@@ -1,18 +1,22 @@
 package com.shopflow.product.kafka;
 
+import com.shopflow.product.kafka.ProductCreatedEvent;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class ProductEventProducer {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
+    private static final String TOPIC = "product-events";
 
-    public ProductEventProducer(KafkaTemplate<String, String> kafkaTemplate) {
+    private final KafkaTemplate<String, ProductCreatedEvent> kafkaTemplate;
+
+    public ProductEventProducer(
+            KafkaTemplate<String, ProductCreatedEvent> kafkaTemplate) {
         this.kafkaTemplate = kafkaTemplate;
     }
 
-    public void sendEvent(String message) {
-        kafkaTemplate.send("product-created", message);
+    public void publishProductCreated(ProductCreatedEvent event) {
+        kafkaTemplate.send(TOPIC, event.getId(), event);
     }
 }

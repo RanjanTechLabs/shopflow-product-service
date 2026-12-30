@@ -1,3 +1,4 @@
+
 package com.shopflow.product.entity;
 
 import org.springframework.data.annotation.Id;
@@ -15,6 +16,7 @@ public class Product {
     private String description;
     private BigDecimal price;
     private Integer stock;
+    private String imageUrl;
 
     public String getId() {
         return id;
@@ -54,5 +56,13 @@ public class Product {
 
     public void setStock(Integer stock) {
         this.stock = stock;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 }
